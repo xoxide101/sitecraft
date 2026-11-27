@@ -2,6 +2,7 @@
  "name": "SiteCraft",
  "icon": "🌐",
  "about": "Web sites",
+ "details": "Build web sites by dragging blocks: start from a template, edit text and pictures in place, try the site on phone and tablet sizes, and publish.",
  "group": "Make and design",
  "order": 70,
  "entry": "index.html",
