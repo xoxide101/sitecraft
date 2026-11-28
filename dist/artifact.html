@@ -2049,6 +2049,12 @@ h2{font-size:32px;margin:0 0 24px}
     '#85200c', '#990000', '#b45f06', '#bf9000', '#38761d', '#134f5c', '#1155cc', '#0b5394', '#351c75', '#741b47'];
   function colorPop(btn, kind) {
     const pick = (c) => { closePop(); applyColor(kind, c); };
+    const T = window.CraftColorTool; if (T) {   // the Craft colour tool (the same everywhere); the palette below when it is not there
+      closePop(); const hl = kind !== 'color', sw = hl ? swHighlight : swColor;
+      T.open({ anchor: btn, value: sw.style.background || '#2f5bea', visual: 'office', alpha: false, auto: hl ? '#ffffff' : '#000000', autoLabel: hl ? 'No color' : 'Automatic', extras: hl })
+        .then((c) => { if (!c) return; if (c.auto) return pick(''); if (c.extra) { applyColor('color', c.text); applyColor(kind, c.back); return; } pick(c.hex); });
+      return;
+    }
     const more = mk('input', { type: 'color', value: '#2f5bea', title: 'More colors', onchange: () => pick(more.value) });
     popover(btn,
       mk('h4', { textContent: kind === 'color' ? 'Font color' : 'Highlight color' }),
@@ -7372,6 +7378,7 @@ html.craft-railed :is(#start.start,#lc-start.lc-start){left:var(--craft-rail,0px
       let last = null, fin = false; const end = (v) => { if (fin) return; fin = true; back.remove(); removeEventListener('keydown', key, true); done(v); };
       const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); end(null); } }; addEventListener('keydown', key, true);
       back.addEventListener('pointerdown', (e) => { if (e.target === back) end(null); });
+      if (opts.keepFocus !== false) card.addEventListener('mousedown', (e) => { if (!e.target.closest('input,select,textarea')) e.preventDefault(); });   // (the text being edited keeps its selection)
       let t = null; const quick = () => t && (VIS.find((v) => v.id === t.get().visual) || {}).kind === 'set';
       t = mount(card, Object.assign({}, opts, { onChange: (c) => { last = c; if (opts.onChange) opts.onChange(c); }, onPick: (c) => { last = c; if (c.auto || c.extra || (opts.closeOnPick !== false && quick())) end(c); } }));
       last = t.get();

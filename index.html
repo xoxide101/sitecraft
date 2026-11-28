@@ -2053,6 +2053,12 @@ h2{font-size:32px;margin:0 0 24px}
     '#85200c', '#990000', '#b45f06', '#bf9000', '#38761d', '#134f5c', '#1155cc', '#0b5394', '#351c75', '#741b47'];
   function colorPop(btn, kind) {
     const pick = (c) => { closePop(); applyColor(kind, c); };
+    const T = window.CraftColorTool; if (T) {   // the Craft colour tool (the same everywhere); the palette below when it is not there
+      closePop(); const hl = kind !== 'color', sw = hl ? swHighlight : swColor;
+      T.open({ anchor: btn, value: sw.style.background || '#2f5bea', visual: 'office', alpha: false, auto: hl ? '#ffffff' : '#000000', autoLabel: hl ? 'No color' : 'Automatic', extras: hl })
+        .then((c) => { if (!c) return; if (c.auto) return pick(''); if (c.extra) { applyColor('color', c.text); applyColor(kind, c.back); return; } pick(c.hex); });
+      return;
+    }
     const more = mk('input', { type: 'color', value: '#2f5bea', title: 'More colors', onchange: () => pick(more.value) });
     popover(btn,
       mk('h4', { textContent: kind === 'color' ? 'Font color' : 'Highlight color' }),
